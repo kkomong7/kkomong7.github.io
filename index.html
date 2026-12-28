@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>라뷰티 제주 인스타 랜딩</title>
+  <style>
+    :root {
+      --bg: #FAF6F1;
+      --surface: #FFFFFF;
+      --surface-soft: #F3ECE3;
+      --plum: #6B1D3A;
+      --plum-dark: #4E1329;
+      --plum-soft: #F6E9EE;
+      --ink: #241A1D;
+      --ink-sub: #6A5B60;
+      --line: #E8DDD2;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* Top sticky event bar */
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--plum);
+      color: #FFF9F5;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .top-banner button {
+      color: #FFF9F5;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 6px;
+      min-height: 28px;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 18px calc(96px + env(safe-area-inset-bottom));
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand-name {
+      font-family: Hahmlet, serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--plum);
+    }
+    .brand-badge {
+      font-size: 12px;
+      color: var(--ink-sub);
+      background: var(--surface-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-family: Hahmlet, serif;
+      font-size: 26px;
+      line-height: 1.32;
+      margin: 0 0 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--ink-sub);
+      font-size: 15px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-primary {
+      flex: 1.2;
+      min-height: 48px;
+      background: var(--plum);
+      color: #fff;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.12s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); background: var(--plum-dark); }
+    .btn-outline {
+      flex: 1;
+      min-height: 48px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .btn-outline:active { transform: scale(0.98); }
+
+    /* Section */
+    section {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    section:last-of-type { border-bottom: none; }
+    .sec-kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--plum);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-family: Hahmlet, serif;
+      font-size: 21px;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    .sec-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+
+    /* Signature swipe cards */
+    .swipe-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .swipe-row::-webkit-scrollbar { display: none; }
+    .sig-card {
+      flex: 0 0 76%;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 196px;
+    }
+    .sig-num {
+      font-family: Hahmlet, serif;
+      font-size: 26px;
+      color: #B496A0;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .sig-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .sig-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--plum);
+      margin-bottom: 10px;
+    }
+    .sig-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin: 0 0 14px;
+    }
+    .sig-tag {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--ink-sub);
+    }
+    .swipe-hint {
+      text-align: right;
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-top: 4px;
+    }
+
+    /* Price tabs */
+    .tabs {
+      display: flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(36, 26, 29, 0.06);
+    }
+    .price-panel { display: none; }
+    .price-panel.active { display: block; }
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 2px;
+      border-bottom: 1px solid var(--line);
+      gap: 12px;
+    }
+    .price-item:last-child { border-bottom: none; }
+    .price-label { font-size: 15px; font-weight: 500; }
+    .price-note { display: block; font-size: 12.5px; color: var(--ink-sub); margin-top: 2px; }
+    .price-val { font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+    .price-val em { font-style: normal; font-size: 12px; color: var(--plum); margin-right: 4px; }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pill {
+      font-size: 12.5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 7px 11px;
+      border-radius: 10px;
+      color: var(--ink-sub);
+    }
+    .pill strong { color: var(--plum); }
+
+    .coupon-box {
+      margin-top: 16px;
+      border: 1.5px dashed #C7A4B0;
+      border-radius: 16px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .coupon-kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--plum);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .coupon-box p { margin: 0 0 10px; font-size: 14.5px; }
+    .coupon-link {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--plum);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding: 4px 0;
+    }
+
+    /* Reviews */
+    .rating-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .rating-score {
+      font-family: Hahmlet, serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .rating-meta { font-size: 13.5px; color: var(--ink-sub); }
+    .kw-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .kw-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .kw-chip span { color: var(--plum); font-weight: 700; margin-left: 3px; }
+    .rev-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    .rev-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-sub);
+      margin-bottom: 8px;
+    }
+    .rev-head strong { color: var(--ink); }
+    .rev-body { margin: 0; font-size: 14px; line-height: 1.55; }
+
+    /* Location & Hours */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .info-addr { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+    .info-sub { font-size: 13.5px; color: var(--ink-sub); margin: 0; }
+    .meta-rows { margin: 14px 0; }
+    .meta-row {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-k {
+      width: 58px;
+      flex-shrink: 0;
+      color: var(--ink-sub);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .tri-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tri-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tri-btn small { font-size: 10.5px; color: var(--ink-sub); font-weight: 500; }
+
+    /* Connect grid */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .con-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .con-card.dark {
+      background: #1C1416;
+      color: #fff;
+      border-color: #1C1416;
+    }
+    .con-card.dark small { color: #B8A9AE; }
+    .con-title { font-size: 15px; font-weight: 700; }
+    .con-sub { font-size: 11.5px; color: var(--ink-sub); }
+    .con-arrow { text-align: right; font-size: 15px; opacity: 0.7; }
+
+    /* Sticky bottom bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(250, 246, 241, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+    .bottom-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .bot-main {
+      flex: 1;
+      min-height: 46px;
+      background: var(--plum);
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .bot-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Event Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 15, 18, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--plum);
+      color: #fff;
+      padding: 26px 22px 22px;
+      text-align: center;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+    .modal-head h2 {
+      font-family: Hahmlet, serif;
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+    .modal-chip {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+    }
+    .modal-body { padding: 20px 22px 18px; }
+    .modal-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-row:last-of-type { border-bottom: none; }
+    .modal-row small { display: block; color: var(--ink-sub); font-size: 12px; margin-bottom: 3px; }
+    .modal-row strong { font-size: 17px; display: block; }
+    .modal-row span { font-size: 13px; color: var(--ink-sub); }
+    .modal-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      background: var(--plum);
+      color: #fff;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 14px;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .modal-foot button {
+      font-size: 13px;
+      color: var(--ink-sub);
+      padding: 6px 8px;
+      min-height: 36px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-banner">
+    <span>✨ 첫 방문 브라질리언 50% · 남성 다리 10%</span>
+    <button type="button" id="openEventBtn">자세히</button>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="brand-row">
+        <span class="brand-name">LA BEAUTY · JEJU</span>
+        <span class="brand-badge">노형오거리 · 1인 프라이빗</span>
+      </div>
+      <h1>자극은 줄이고,<br />편안함은 더합니다.</h1>
+      <p>15년 경력 여성 원장 1:1 전담 · 100% 예약제 제주 왁싱 · 바디케어</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="https://naver.me/G1wJcCEu" target="_blank" rel="noopener">네이버 예약 →</a>
+        <a class="btn-outline" href="https://open.kakao.com/o/sYCveaI" target="_blank" rel="noopener">카톡 문의</a>
+      </div>
+    </header>
+
+    <section>
+      <div class="sec-kicker">SIGNATURE</div>
+      <h2 class="sec-title">라뷰티 시그니처</h2>
+      <p class="sec-sub">모의 결부터 읽고 시작하는 대표 관리 4가지, 옆으로 넘겨 보세요.</p>
+
+      <div class="swipe-row">
+        <article class="sig-card">
+          <div>
+            <div class="sig-num">01</div>
+            <div class="sig-name">브라질리언 올누드</div>
+            <div class="sig-price">첫 방문 60,000원 <small style="font-weight:500;color:#6A5B60;text-decoration:line-through;">120,000원</small></div>
+            <p class="sig-desc">여성 전용 · 모의 방향에 맞춰 부위를 나누어 저온 라이콘 왁스로 섬세하게 진행합니다.</p>
+          </div>
+          <span class="sig-tag">FIRST VISIT 50%</span>
+        </article>
+
+        <article class="sig-card">
+          <div>
+            <div class="sig-num">02</div>
+            <div class="sig-name">임산부 브라질리언</div>
+            <div class="sig-price">80,000원</div>
+            <p class="sig-desc">당일 컨디션 확인 후 편안한 자세로 무리 없이 빠르게 마무리해 드려요.</p>
+          </div>
+          <span class="sig-tag">PREGNANCY CARE</span>
+        </article>
+
+        <article class="sig-card">
+          <div>
+            <div class="sig-num">03</div>
+            <div class="sig-name">1:1 바디케어 60분</div>
+            <div class="sig-price">100,000원</div>
+            <p class="sig-desc">조용한 프라이빗 룸에서 상체·하체 릴랙스와 라인 케어를 한 번에 (샤워실 완비).</p>
+          </div>
+          <span class="sig-tag">BEST RELAX</span>
+        </article>
+
+        <article class="sig-card">
+          <div>
+            <div class="sig-num">04</div>
+            <div class="sig-name">시그니처 페이셜</div>
+            <div class="sig-price">80,000원~</div>
+            <p class="sig-desc">방문 당일 피부 상태를 살핀 뒤 순서와 제품을 맞춰 진행하는 1:1 맞춤 관리.</p>
+          </div>
+          <span class="sig-tag">SKIN CUSTOM</span>
+        </article>
+      </div>
+      <div class="swipe-hint">SWIPE →</div>
+    </section>
+
+    <section>
+      <div class="sec-kicker">MENU &amp; PRICE</div>
+      <h2 class="sec-title">시술 가격 안내</h2>
+      <p class="sec-sub">모든 시술 가격은 부가세 포함 정찰제입니다.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="wax">왁싱</button>
+        <button class="tab-btn" type="button" data-tab="body">바디·페이셜</button>
+        <button class="tab-btn" type="button" data-tab="retouch">리터치·회원권</button>
+      </div>
+
+      <div class="price-panel active" id="panel-wax">
+        <div class="price-item">
+          <div class="price-label">브라질리언 올누드 · 디자인 (여성)
+            <span class="price-note">첫 방문 50% 할인가 60,000원</span>
+          </div>
+          <div class="price-val"><em>첫방문</em>60,000원</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">비키니 왁싱 (여성)</div>
+          <div class="price-val">35,000원</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">임산부 브라질리언 왁싱</div>
+          <div class="price-val">80,000원</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">남성 다리 전체 왁싱
+            <span class="price-note">정가 95,000원 → 10% 할인</span>
+          </div>
+          <div class="price-val">85,000원</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">남성 눈썹 · 겨드랑이 (각)</div>
+          <div class="price-val">30,000원</div>
+        </div>
+      </div>
+
+      <div class="price-panel" id="panel-body">
+        <div class="price-item">
+          <div class="price-label">30분 포커스 케어
+            <span class="price-note">목·어깨 / 등 / 복부 / 하체 중 택 1</span>
+          </div>
+          <div class="price-val">50,000원</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">60분 상체 · 하체 케어 (대표)
+            <span class="price-note">릴랙스 + 라인 케어</span>
+          </div>
+          <div class="price-val">100,000원</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">90분 풀바디 케어
+            <span class="price-note">전신 연결 집중 관리</span>
+          </div>
+          <div class="price-val">150,000원</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">라뷰티 시그니처 페이셜</div>
+          <div class="price-val">80,000원~</div>
+        </div>
+      </div>
+
+      <div class="price-panel" id="panel-retouch">
+        <div class="price-item">
+          <div class="price-label">올누드 리터치 (4주 ~ 7주 이내)</div>
+          <div class="price-val">70,000원</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">올누드 리터치 (8주 ~ 12주 이내)</div>
+          <div class="price-val">79,000원</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">올누드 멤버십 5회권
+            <span class="price-note">회당 65,000원 상당</span>
+          </div>
+          <div class="price-val">325,000원</div>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill">노더블디핑 <strong>100%</strong></span>
+        <span class="pill">스패츌러·시트 <strong>1회용</strong></span>
+        <span class="pill">프라이빗 <strong>샤워실 완비</strong></span>
+      </div>
+
+      <div class="coupon-box">
+        <div class="coupon-kicker">FIRST VISIT BENEFIT</div>
+        <p>브라질리언 왁싱 첫 방문 고객님께는<br /><strong>50% 할인(60,000원)</strong> 혜택을 드려요 🤍</p>
+        <a class="coupon-link" href="https://naver.me/G1wJcCEu" target="_blank" rel="noopener">네이버 예약으로 혜택받기 ↗</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-kicker">REVIEW</div>
+      <h2 class="sec-title">다녀가신 분들의 말</h2>
+      <div class="rating-row">
+        <span class="rating-score">4.96</span>
+        <span class="rating-meta">★★★★★ · 네이버 방문자 리뷰 323건+</span>
+      </div>
+
+      <div class="kw-chips">
+        <span class="kw-chip">시술이 꼼꼼해요<span>251</span></span>
+        <span class="kw-chip">친절해요<span>240</span></span>
+        <span class="kw-chip">분위기가 편안해요<span>174</span></span>
+        <span class="kw-chip">매장이 청결해요<span>112</span></span>
+        <span class="kw-chip">손이 빨라요<span>87</span></span>
+      </div>
+
+      <article class="rev-card">
+        <div class="rev-head"><strong>첫 방문 · 브라질리언</strong><span>2026.08.12</span></div>
+        <p class="rev-body">“진짜 왁싱 유목민이었는데 이제 여기로 정착하려고요!! 원장님이 시술이 꼼꼼하고 너무 편해서 받다가 잘 뻔했어요.”</p>
+      </article>
+      <article class="rev-card">
+        <div class="rev-head"><strong>임신 중 두 번째 방문</strong><span>네이버 리뷰</span></div>
+        <p class="rev-body">“임신 전 방문했을 때 너무 만족해서 임신 후 다시 왔어요. 알아봐 주시고 배려해 주셔서 편안하게 잘 받고 왔습니다.”</p>
+      </article>
+      <article class="rev-card">
+        <div class="rev-head"><strong>4번째 방문</strong><span>2026.11.03</span></div>
+        <p class="rev-body">“저도 왁싱 유목민이였는데 정말 안 아프고 손이 빨라서 항상 만족하고 편하게 관리받을 수 있는 곳이에요.”</p>
+      </article>
+    </section>
+
+    <section>
+      <div class="sec-kicker">LOCATION &amp; HOURS</div>
+      <h2 class="sec-title">오시는 길 · 영업시간</h2>
+
+      <div class="info-card">
+        <p class="info-addr">제주특별자치도 제주시 다랑곶길 5, 2층</p>
+        <p class="info-sub">노형동 · 노형오거리 파스쿠찌 맞은편 (100% 예약제)</p>
+      </div>
+
+      <div class="meta-rows">
+        <div class="meta-row">
+          <div class="meta-k">HOURS</div>
+          <div>평일 10:30–20:00 · 토 10:30–18:00 · 일 10:30–16:00<br /><span style="color:#6A5B60;">매주 목요일 휴무 · 공휴일 정상 영업</span></div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-k">PARK</div>
+          <div>도보 1분 거리 공영주차장 4곳<br /><strong>30분 무료 · 주말 무료 · 18시 이후 무료</strong></div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-k">CALL</div>
+          <div>010-3133-0703</div>
+        </div>
+      </div>
+
+      <div class="tri-btns">
+        <a class="tri-btn" href="https://m.place.naver.com/place/1196108178/home" target="_blank" rel="noopener">
+          <span>네이버플레이스</span><small>NAVER</small>
+        </a>
+        <a class="tri-btn" href="https://labeautyjeju.com" target="_blank" rel="noopener">
+          <span>공식 홈페이지</span><small>HOME</small>
+        </a>
+        <a class="tri-btn" href="tel:01031330703">
+          <span>전화 문의</span><small>CALL</small>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-kicker">CONNECT</div>
+      <h2 class="sec-title">라뷰티와 이어지기</h2>
+      <div class="connect-grid">
+        <a class="con-card dark" href="https://naver.me/G1wJcCEu" target="_blank" rel="noopener">
+          <div><div class="con-title">네이버 예약</div><small>BOOKING</small></div>
+          <div class="con-arrow">→</div>
+        </a>
+        <a class="con-card" href="https://open.kakao.com/o/sYCveaI" target="_blank" rel="noopener">
+          <div><div class="con-title">1:1 카톡 문의</div><div class="con-sub">KAKAO TALK</div></div>
+          <div class="con-arrow">→</div>
+        </a>
+        <a class="con-card" href="https://www.instagram.com/la_beauty777/" target="_blank" rel="noopener">
+          <div><div class="con-title">인스타그램</div><div class="con-sub">@la_beauty777</div></div>
+          <div class="con-arrow">→</div>
+        </a>
+        <a class="con-card" href="https://m.blog.naver.com/kkomong7" target="_blank" rel="noopener">
+          <div><div class="con-title">네이버 블로그</div><div class="con-sub">BLOG</div></div>
+          <div class="con-arrow">→</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-bar" aria-label="빠른 예약 메뉴">
+    <div class="bottom-inner">
+      <a class="bot-main" href="https://naver.me/G1wJcCEu" target="_blank" rel="noopener">📅 네이버 예약</a>
+      <a class="bot-icon" href="https://open.kakao.com/o/sYCveaI" target="_blank" rel="noopener">카톡</a>
+      <a class="bot-icon" href="https://www.instagram.com/la_beauty777/" target="_blank" rel="noopener">인스타</a>
+      <a class="bot-icon" href="https://m.blog.naver.com/kkomong7" target="_blank" rel="noopener">블로그</a>
+    </div>
+  </nav>
+
+  <!-- Event Popup -->
+  <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="evTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <button class="modal-close" type="button" id="closeModalX" aria-label="닫기">✕</button>
+        <div class="modal-kicker">LABEAUTY BENEFIT</div>
+        <h2 id="evTitle">라뷰티 제주 첫 방문 혜택 ✨</h2>
+        <span class="modal-chip">100% 예약제 · 1인 프라이빗룸</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-row">
+          <small>브라질리언 왁싱 (여성 전용)</small>
+          <strong>첫 방문 50% · 60,000원</strong>
+          <span>정가 120,000원 · 디자인/올누드 동일</span>
+        </div>
+        <div class="modal-row">
+          <small>남성 다리 전체 왁싱</small>
+          <strong>10% 할인 · 85,000원</strong>
+          <span>정가 95,000원 · 공영주차 4곳 도보 1분</span>
+        </div>
+        <a class="modal-cta" href="https://naver.me/G1wJcCEu" target="_blank" rel="noopener">네이버 예약하기 →</a>
+        <div class="modal-foot">
+          <button type="button" id="hideTodayBtn">오늘 그만 보기</button>
+          <button type="button" id="closeModalBtn">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Price tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = {
+      wax: document.getElementById("panel-wax"),
+      body: document.getElementById("panel-body"),
+      retouch: document.getElementById("panel-retouch")
+    };
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        Object.values(panels).forEach(p => p.classList.remove("active"));
+        panels[btn.dataset.tab].classList.add("active");
+      });
+    });
+
+    // Event popup
+    const modal = document.getElementById("eventModal");
+    const todayKey = "labeauty_hide_event_" + new Date().toISOString().slice(0, 10);
+    if (!sessionStorage.getItem(todayKey)) {
+      modal.classList.add("open");
+    }
+    const closeModal = () => modal.classList.remove("open");
+    document.getElementById("openEventBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeModalX").addEventListener("click", closeModal);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("hideTodayBtn").addEventListener("click", () => {
+      sessionStorage.setItem(todayKey, "1");
+      closeModal();
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
